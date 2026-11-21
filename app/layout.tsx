@@ -17,7 +17,7 @@ const dmMono = DM_Mono({
   variable: "--font-mono",
 });
 
-const title = `${profile.name} — ${profile.role}`;
+const title = `${profile.name} ${profile.role}`;
 const description =
   "Software engineer in Glasgow building full-stack web and mobile applications with Java, Spring Boot, TypeScript and React.";
 

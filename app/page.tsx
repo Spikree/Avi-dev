@@ -153,11 +153,11 @@ function SectionHeading({
     <div className="reveal mb-14">
       <p className={`kicker flex items-center gap-3 ${dark ? "text-mustard" : "text-rust"}`}>
         <span
-          className={`rounded-full border-2 px-3 py-1 ${
+          className={`rounded-xl border-2 px-3 py-1 ${
             dark ? "border-mustard" : "border-ink bg-mustard text-ink"
           }`}
         >
-          No. {pad(number)}
+          {pad(number)}
         </span>
         {label}
       </p>
@@ -255,8 +255,7 @@ export default function Home() {
           </div>
 
           <p className="kicker relative flex items-center gap-2 text-rust">
-            <Sparkle size={14} fill="#A93A14" />
-            {profile.role} · {profile.location}
+            {profile.role} | {profile.location}
           </p>
           <h1 className="display shadow-stack relative mt-5 text-[clamp(2.6rem,11vw,8.5rem)]">
             Avishkar
@@ -596,7 +595,6 @@ export default function Home() {
           <p>
             © {new Date().getFullYear()} {profile.name}
           </p>
-          <p className="kicker text-center">Made in Glasgow ✺ Set in Fraunces &amp; DM Sans</p>
         </div>
       </footer>
     </>
