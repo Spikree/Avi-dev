@@ -14,7 +14,8 @@ import {
   FaServer,
   FaTools,
 } from "react-icons/fa";
-import { FiArrowUpRight, FiDownload } from "react-icons/fi";
+import { FiArrowUpRight, FiFileText } from "react-icons/fi";
+import { CvButton } from "@/components/cv-preview";
 import { Navbar } from "@/components/navbar";
 import { CountUp, RevealObserver } from "@/components/reveal";
 import { Rail, Sparkle, SpinBadge, Stripes, Sun } from "@/components/retro";
@@ -47,10 +48,6 @@ const personJsonLd = {
 };
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
-const cvDownload = {
-  href: profile.resume,
-  download: "Avishkar_Mahalingpure_Resume.pdf",
-} as const;
 
 const facts = [
   {
@@ -137,13 +134,11 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const shadow = (color: string) => ({ "--shadow": color }) as CSSProperties;
 
 function SectionHeading({
-  number,
   label,
   title,
   accent,
   dark,
 }: {
-  number: number;
   label: string;
   title: string;
   accent: string;
@@ -151,14 +146,7 @@ function SectionHeading({
 }) {
   return (
     <div className="reveal mb-14">
-      <p className={`kicker flex items-center gap-3 ${dark ? "text-mustard" : "text-rust"}`}>
-        <span
-          className={`rounded-xl border-2 px-3 py-1 ${
-            dark ? "border-mustard" : "border-ink bg-mustard text-ink"
-          }`}
-        >
-          {pad(number)}
-        </span>
+      <p className={`kicker ${dark ? "text-mustard" : "text-rust"}`}>
         {label}
       </p>
       <h2 className="mt-5 text-[2.75rem] sm:text-6xl lg:text-7xl">
@@ -277,9 +265,9 @@ export default function Home() {
                 <a href="#work" className="btn btn-tang">
                   See my work <FaArrowDown />
                 </a>
-                <a {...cvDownload} className="btn btn-paper">
-                  <FiDownload /> Download CV
-                </a>
+                <CvButton className="btn btn-paper">
+                  <FiFileText /> View CV
+                </CvButton>
                 <ul className="flex gap-2">
                   {socials.map(({ href, icon: Icon, label }) => (
                     <li key={label}>
@@ -328,7 +316,7 @@ export default function Home() {
       <main>
         <section id="about" className="scroll-mt-24 py-20 sm:py-28">
           <div className="mx-auto max-w-6xl px-5">
-            <SectionHeading number={1} label="About" title="A little" accent="about me." />
+            <SectionHeading label="About" title="A little" accent="about me." />
             <div className="grid gap-12 lg:grid-cols-12">
               <div className="reveal space-y-5 text-lg text-ink-soft lg:col-span-7">
                 <p className="drop-cap">
@@ -387,7 +375,6 @@ export default function Home() {
         <section id="experience" className="scroll-mt-24 overflow-hidden bg-paper-deep py-20 sm:py-28">
           <div className="mx-auto max-w-6xl px-5">
             <SectionHeading
-              number={2}
               label="Experience & education"
               title="The story"
               accent="so far."
@@ -426,7 +413,7 @@ export default function Home() {
 
         <section id="work" className="scroll-mt-24 py-20 sm:py-28">
           <div className="mx-auto max-w-6xl px-5">
-            <SectionHeading number={3} label="Projects" title="Selected" accent="work." />
+            <SectionHeading label="Projects" title="Selected" accent="work." />
             <ul className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
               {featured.map((project, i) => (
                 <li key={project.title} className="reveal">
@@ -502,7 +489,7 @@ export default function Home() {
 
         <section id="skills" className="scroll-mt-24 bg-paper-deep py-20 sm:py-28">
           <div className="mx-auto max-w-6xl px-5">
-            <SectionHeading number={4} label="Skills" title="Tools of" accent="the trade." />
+            <SectionHeading label="Skills" title="Tools of" accent="the trade." />
             <ul className="grid gap-6 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-3">
               {skills.map((group) => {
                 const look = skillLook[group.group] ?? skillLook.Tools;
@@ -540,7 +527,6 @@ export default function Home() {
           <div className="mx-auto max-w-6xl px-5">
             <SectionHeading
               dark
-              number={5}
               label="Contact"
               title="Let's build something"
               accent="together."
@@ -557,13 +543,13 @@ export default function Home() {
               {profile.email.split("@")[0]}
               <wbr />@{profile.email.split("@")[1]}
             </a>
-            <div className="reveal mt-12 flex flex-wrap gap-4">
+            <div className="reveal mt-12 flex flex-wrap gap-4 [&>a]:cursor-pointer [&>button]:cursor-pointer">
               <a href={`mailto:${profile.email}`} className="btn btn-mustard">
                 <FaEnvelope /> Send an email
               </a>
-              <a {...cvDownload} className="btn btn-paper">
-                <FiDownload /> Download CV
-              </a>
+              <CvButton className="btn btn-paper">
+                <FiFileText /> View CV
+              </CvButton>
               <a href={profile.linkedin} {...external} className="btn btn-paper">
                 <FaLinkedinIn /> LinkedIn
               </a>
@@ -576,7 +562,7 @@ export default function Home() {
           {/* Sun setting into the stripes */}
           <div
             aria-hidden
-            className="relative mx-auto mt-20 h-[210px] w-[300px] sm:h-[300px] sm:w-[430px]"
+            className="pointer-events-none relative mx-auto mt-20 h-[210px] w-[300px] sm:h-[300px] sm:w-[430px]"
           >
             <div
               className="rays absolute left-1/2 top-[70%] aspect-square w-[210%] -translate-x-1/2 -translate-y-1/2"

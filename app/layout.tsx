@@ -1,6 +1,6 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, DM_Sans, Fraunces } from "next/font/google";
+import { DM_Mono, Fira_Sans, Fraunces, Montserrat } from "next/font/google";
 import { profile } from "@/lib/data";
 
 // Fraunces with SOFT maxed out gives the chunky Cooper-style 70s display face.
@@ -10,7 +10,17 @@ const fraunces = Fraunces({
   style: ["normal", "italic"],
   variable: "--font-display",
 });
-const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-body" });
+const firaSans = Fira_Sans({
+  subsets: ["latin"],
+  weight: ["700", "900"],
+  style: ["normal", "italic"],
+  variable: "--font-heading",
+});
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-body",
+});
 const dmMono = DM_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
@@ -51,7 +61,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${fraunces.variable} ${dmSans.variable} ${dmMono.variable}`}
+      className={`scroll-smooth ${fraunces.variable} ${firaSans.variable} ${montserrat.variable} ${dmMono.variable}`}
     >
       <body>{children}</body>
     </html>

@@ -27,7 +27,7 @@
     -webkit-font-smoothing: antialiased;
   }
   /* Paper grain over everything, like an old offset print */
-  body::before {
+  /*body::before {
     content: "";
     position: fixed;
     inset: 0;
@@ -35,14 +35,15 @@
     pointer-events: none;
     opacity: 0.45;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .1 0 0 0 0 .07 0 0 0 -1.6 1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+  }*/
   h1,
   h2,
   h3,
-  h4 {
-    font-family: var(--font-display), Georgia, serif;
-    font-variation-settings: "SOFT" 100;
-    font-weight: 750;
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading), system-ui, sans-serif;
+    font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.015em;
   }
@@ -51,16 +52,14 @@
     color: var(--ink);
   }
   :focus-visible {
-    outline: 3px dashed var(--rust);
-    outline-offset: 3px;
+    /*outline: 3px dashed var(--rust);*/
+    /*outline-offset: 3px;*/
   }
 }
 
 @layer components {
   .display {
-    font-family: var(--font-display), Georgia, serif;
     font-weight: 900;
-    font-variation-settings: "SOFT" 100, "WONK" 1;
     letter-spacing: -0.025em;
     line-height: 0.9;
   }
@@ -87,7 +86,7 @@
     gap: 0.6rem;
     padding: 0.85rem 1.6rem;
     border: 2px solid var(--ink);
-    border-radius: 999px;
+    border-radius: 6px;
     font-weight: 700;
     font-size: 0.95rem;
     color: var(--ink);
@@ -127,7 +126,7 @@
   .card {
     background: var(--paper-light);
     border: 2px solid var(--ink);
-    border-radius: 26px;
+    border-radius: 8px;
     box-shadow: 6px 6px 0 0 var(--shadow, var(--ink));
     transition:
       transform 0.2s ease,
@@ -142,7 +141,7 @@
     display: inline-block;
     padding: 0.2rem 0.75rem;
     border: 1.5px solid currentColor;
-    border-radius: 999px;
+    border-radius: 4px;
     font-size: 0.8rem;
     font-weight: 500;
     line-height: 1.5;

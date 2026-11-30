@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { FaArrowUp, FaBars, FaTimes } from "react-icons/fa";
-import { profile } from "@/lib/data";
+import { CvButton } from "@/components/cv-preview";
 
 const links = [
   { href: "#about", label: "About" },
@@ -60,13 +60,7 @@ export function Navbar() {
             </ul>
 
             <div className="flex items-center gap-2">
-              <a
-                href={profile.resume}
-                download="Avishkar_Mahalingpure_Resume.pdf"
-                className="btn btn-sm btn-mustard"
-              >
-                CV
-              </a>
+              <CvButton className="btn btn-sm btn-mustard">CV</CvButton>
               <button
                 onClick={() => setOpen((o) => !o)}
                 className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-paper-light md:hidden"
